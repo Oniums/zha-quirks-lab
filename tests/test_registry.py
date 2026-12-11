@@ -39,3 +39,18 @@ def test_reload_only_stale_target(zigpy_device_from_v2_quirk):
     assert not needs_reload([device], (), registry)
     other = SimpleNamespace(manufacturer="SONOFF", model="Other")
     assert not needs_reload([other], entries, registry)
+
+
+def test_with_full_upstream_registry():
+    import zhaquirks
+    from zha.quirks import DEVICE_REGISTRY
+
+    # Keep upstream's module import cache and its registry in sync for later tests.
+    zhaquirks.setup()
+    before = tuple(DEVICE_REGISTRY)
+    entries = register_entries()
+    try:
+        assert entries == ENTRIES
+    finally:
+        unregister_entries(entries)
+    assert tuple(DEVICE_REGISTRY) == before

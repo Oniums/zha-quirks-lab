@@ -1,6 +1,6 @@
 """Manage the model-specific entries owned by this experiment."""
 
-from zha.quirks import DEVICE_REGISTRY, QUIRK_REGISTRY_ENTRY_ATTR
+from zha.quirks import DEVICE_REGISTRY, QUIRK_REGISTRY_ENTRY_ATTR, DeviceMatch
 
 from .snzb09p import SONOFF_SNZB09P, SONOFF_SNZB09P_CHIME
 
@@ -10,7 +10,11 @@ ENTRIES = (SONOFF_SNZB09P, SONOFF_SNZB09P_CHIME)
 def register_entries(registry=DEVICE_REGISTRY):
     """Yield to an existing handler for the same manufacturer and model."""
     model = ("SONOFF", "SNZB-09P")
-    if any(model in entry.device_match.applies_to for entry in registry):
+    if any(
+        isinstance(entry.device_match, DeviceMatch)
+        and model in entry.device_match.applies_to
+        for entry in registry
+    ):
         return ()
     for entry in ENTRIES:
         registry.register(entry)
