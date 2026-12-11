@@ -11,6 +11,17 @@ A personal Home Assistant Marketplace experiment by Oniums. The first supported 
 
 每次发布都通过同一个集成更新。安装更新后按 HA 提示重启。仓库通过链接分发。
 
+## 09P 仪表盘控制卡
+
+已安装实验集成的用户，在 Marketplace 更新到 **v0.2.0**，按 HA 提示重启并刷新浏览器。首次安装的用户先完成上面的「启用 ZHA Quirks Lab」。
+
+1. 打开可编辑的仪表盘，进入 **编辑 → 添加卡片**，搜索 **SNZB-09P**。
+2. 选择 **SNZB-09P · Siren**，在设备列表里选择报警器并保存。只有一台时会预选，配对多台时按名称和区域区分。
+3. 首页显示报警状态、电量、供电方式和防拆状态。点击「启动报警」后需再次确认，正在报警时点「停止报警」即可停止。
+4. 展开「报警设置」可以分别开启声光、选择设备支持的音色和音量。填写时长后点击「应用」。
+
+卡片直接使用 ZHA 实体，跟随设备和实体改名。缺失的状态显示为「—」，对应控件在实体禁用或不可用时无法操作。可以在「设置 → 设备与服务 → 实体」中筛选这台设备并启用所需实体。卡片随集成自动加载，无需另加仪表盘资源。
+
 ## SNZB-09P
 
 The quirk maps the alarm switch to the device's FC11 start and stop commands. It exposes sound, light, volume, duration, external power and tamper status. Devices with firmware below 1.1.9 or an unknown version get 10 base sound presets. Firmware 1.1.9 and later gets five additional chimes.

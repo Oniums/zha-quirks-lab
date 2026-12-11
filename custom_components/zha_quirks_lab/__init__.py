@@ -21,6 +21,10 @@ async def async_setup_entry(hass, entry):
                 await hass.config_entries.async_reload(zha_entry.entry_id)
                 return
 
+    if "frontend" in hass.config.components:
+        dashboard = await async_import_module(hass, f"{__name__}.dashboard")
+        await dashboard.async_register_card(hass, entry)
+
     if entries:
         entry.async_on_unload(async_at_started(hass, refresh_restored_devices))
     return True
