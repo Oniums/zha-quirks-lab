@@ -1,0 +1,4 @@
+zha==2.5.2
+zha-quirks==2.5.1
+pytest
+pytest-asyncio

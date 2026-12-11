@@ -1,0 +1,41 @@
+"""Exercise activation, handoff and reload decisions independently of a radio."""
+
+from dataclasses import replace
+from types import SimpleNamespace
+
+from zha.quirks import DeviceRegistry, QUIRK_REGISTRY_ENTRY_ATTR
+
+from custom_components.zha_quirks_lab.quirks import (
+    ENTRIES, needs_reload, register_entries, unregister_entries,
+)
+
+
+def test_registration_lifecycle():
+    registry = DeviceRegistry()
+    assert register_entries(registry) == ENTRIES
+    assert register_entries(registry) == ()
+    unregister_entries(ENTRIES, registry)
+    assert list(registry) == []
+    assert register_entries(registry) == ENTRIES
+
+
+def test_preexisting_handler_kept():
+    registry = DeviceRegistry()
+    other = replace(ENTRIES[0], source=None)
+    registry.register(other)
+    owned = register_entries(registry)
+    assert not owned
+    unregister_entries(owned, registry)
+    assert list(registry) == [other]
+
+
+def test_reload_only_stale_target(zigpy_device_from_v2_quirk):
+    registry = DeviceRegistry()
+    entries = register_entries(registry)
+    device = zigpy_device_from_v2_quirk("SONOFF", "SNZB-09P", {1: {}})
+    assert not needs_reload([device], entries, registry)
+    delattr(device, QUIRK_REGISTRY_ENTRY_ATTR)
+    assert needs_reload([device], entries, registry)
+    assert not needs_reload([device], (), registry)
+    other = SimpleNamespace(manufacturer="SONOFF", model="Other")
+    assert not needs_reload([other], entries, registry)

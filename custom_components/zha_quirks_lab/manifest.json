@@ -1,0 +1,12 @@
+{
+  "domain": "zha_quirks_lab",
+  "name": "ZHA Quirks Lab",
+  "codeowners": ["@Oniums"],
+  "config_flow": true,
+  "dependencies": ["zha"],
+  "documentation": "https://github.com/Oniums/zha-quirks-lab",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Oniums/zha-quirks-lab/issues",
+  "version": "0.1.0"
+}
